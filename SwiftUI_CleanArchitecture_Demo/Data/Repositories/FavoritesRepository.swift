@@ -5,6 +5,7 @@
 //  Created by Muhammad Haroon on 17/06/2026.
 //
 
+import CleanArchCore
 import Foundation
 
 final class FavoritesRepository: FavoritesRepositoryInterface, @unchecked Sendable {
@@ -24,7 +25,7 @@ final class FavoritesRepository: FavoritesRepositoryInterface, @unchecked Sendab
     // MARK: - Public Methods
 
     func getFavorites() async throws -> [RepositoryEntity] {
-        guard let data = store.data(for: .favorites) else {
+        guard let data = store.data(for: UserDefaultsKey.favorites.rawValue) else {
             return []
         }
         return try decoder.decode([RepositoryEntity].self, from: data)
@@ -46,13 +47,13 @@ final class FavoritesRepository: FavoritesRepositoryInterface, @unchecked Sendab
     }
 
     func clearCache() async throws {
-        store.removeValue(for: .favorites)
+        store.removeValue(for: UserDefaultsKey.favorites.rawValue)
     }
 
     // MARK: - Private Methods
 
     private func persist(_ favorites: [RepositoryEntity]) throws {
         let data = try encoder.encode(favorites)
-        store.set(data, for: .favorites)
+        store.set(data, for: UserDefaultsKey.favorites.rawValue)
     }
 }

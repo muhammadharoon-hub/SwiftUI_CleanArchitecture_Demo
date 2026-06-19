@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		60F33CEC2FE5504A0071470E /* CleanArchCore in Frameworks */ = {isa = PBXBuildFile; productRef = 60F33CEB2FE5504A0071470E /* CleanArchCore */; };
+		60F33CEE2FE5504A0071470E /* CleanArchUI in Frameworks */ = {isa = PBXBuildFile; productRef = 60F33CED2FE5504A0071470E /* CleanArchUI */; };
+		60F33CF12FE552A90071470E /* CleanArchCore in Frameworks */ = {isa = PBXBuildFile; productRef = 60F33CF02FE552A90071470E /* CleanArchCore */; };
+		60F33CF32FE552A90071470E /* CleanArchUI in Frameworks */ = {isa = PBXBuildFile; productRef = 60F33CF22FE552A90071470E /* CleanArchUI */; };
 		BF14B5B42FE1D531002B1452 /* FactoryKit in Frameworks */ = {isa = PBXBuildFile; productRef = BF14B5B32FE1D531002B1452 /* FactoryKit */; };
 /* End PBXBuildFile section */
 
@@ -28,6 +32,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				BF14B5B42FE1D531002B1452 /* FactoryKit in Frameworks */,
+				60F33CEE2FE5504A0071470E /* CleanArchUI in Frameworks */,
+				60F33CEC2FE5504A0071470E /* CleanArchCore in Frameworks */,
+				60F33CF12FE552A90071470E /* CleanArchCore in Frameworks */,
+				60F33CF32FE552A90071470E /* CleanArchUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -71,6 +79,10 @@
 			name = SwiftUI_CleanArchitecture_Demo;
 			packageProductDependencies = (
 				BF14B5B32FE1D531002B1452 /* FactoryKit */,
+				60F33CEB2FE5504A0071470E /* CleanArchCore */,
+				60F33CED2FE5504A0071470E /* CleanArchUI */,
+				60F33CF02FE552A90071470E /* CleanArchCore */,
+				60F33CF22FE552A90071470E /* CleanArchUI */,
 			);
 			productName = SwiftUI_CleanArchitecture_Demo;
 			productReference = BF1699692FE1C61D00C816FC /* SwiftUI_CleanArchitecture_Demo.app */;
@@ -84,7 +96,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2600;
-				LastUpgradeCheck = 2600;
+				LastUpgradeCheck = 2650;
 				TargetAttributes = {
 					BF1699682FE1C61D00C816FC = {
 						CreatedOnToolsVersion = 26.0.1;
@@ -102,6 +114,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				BF14B5B22FE1D531002B1452 /* XCRemoteSwiftPackageReference "Factory" */,
+				60F33CEF2FE552A90071470E /* XCLocalSwiftPackageReference "../../Documents/Projects/CleanArchKit" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = BF16996A2FE1C61D00C816FC /* Products */;
@@ -192,6 +205,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -248,6 +262,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -346,6 +361,13 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		60F33CEF2FE552A90071470E /* XCLocalSwiftPackageReference "../../Documents/Projects/CleanArchKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Documents/Projects/CleanArchKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		BF14B5B22FE1D531002B1452 /* XCRemoteSwiftPackageReference "Factory" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -358,6 +380,22 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		60F33CEB2FE5504A0071470E /* CleanArchCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CleanArchCore;
+		};
+		60F33CED2FE5504A0071470E /* CleanArchUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CleanArchUI;
+		};
+		60F33CF02FE552A90071470E /* CleanArchCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CleanArchCore;
+		};
+		60F33CF22FE552A90071470E /* CleanArchUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CleanArchUI;
+		};
 		BF14B5B32FE1D531002B1452 /* FactoryKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = BF14B5B22FE1D531002B1452 /* XCRemoteSwiftPackageReference "Factory" */;

@@ -5,6 +5,8 @@
 //  Created by Muhammad Haroon on 17/06/2026.
 //
 
+import CleanArchCore
+import CleanArchUI
 import Combine
 import SwiftUI
 
@@ -32,37 +34,25 @@ struct SwiftUI_CleanArchitecture_DemoApp: App {
             RootTabView()
                 .environmentObject(appState)
                 .environmentObject(coordinator)
-                .background(AppColors.appBackground)
+                .environment(\.cleanArchTheme, .app)
                 .onReceive(networkMonitor.$isConnected) { [weak appState] isConnected in
                     appState?.updateNetworkAvailability(isConnected)
                 }
-                .progressOverlay(
+                .cleanArchAppShell(
                     isLoading: $appState.isLoading,
-                    message: NSLocalizedString("loading.global", comment: "")
+                    loadingMessage: NSLocalizedString("loading.global", comment: ""),
+                    toastMessage: Binding(
+                        get: { appState.toastMessage },
+                        set: { appState.toastMessage = $0 }
+                    ),
+                    onDismissToast: { appState.dismissToast() },
+                    errorTitle: NSLocalizedString("error.title", comment: ""),
+                    presentedError: Binding(
+                        get: { appState.presentedError },
+                        set: { appState.presentedError = $0 }
+                    ),
+                    onDismissError: { appState.dismissError() }
                 )
-                .overlay(alignment: .bottom) {
-                    if let toastMessage = appState.toastMessage {
-                        ToastBannerView(message: toastMessage) {
-                            appState.dismissToast()
-                        }
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
-                        .padding(.bottom, DesignTokens.Spacing.lg)
-                        .accessibilityIdentifier("toast_banner")
-                    }
-                }
-                .alert(
-                    NSLocalizedString("error.title", comment: ""),
-                    isPresented: Binding(
-                        get: { appState.presentedError != nil },
-                        set: { if !$0 { appState.dismissError() } }
-                    )
-                ) {
-                    Button(NSLocalizedString("action.ok", comment: ""), role: .cancel) {
-                        appState.dismissError()
-                    }
-                } message: {
-                    Text(appState.presentedError ?? "")
-                }
         }
     }
 }
