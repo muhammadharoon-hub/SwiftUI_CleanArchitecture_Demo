@@ -5,6 +5,7 @@
 //  Created by Muhammad Haroon on 17/06/2026.
 //
 
+import CleanArchCore
 import Foundation
 
 protocol GitHubRemoteDataSourceProtocol: Sendable {

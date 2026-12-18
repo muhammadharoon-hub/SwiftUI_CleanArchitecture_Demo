@@ -5,6 +5,7 @@
 //  Created by Muhammad Haroon on 17/06/2026.
 //
 
+import CleanArchCore
 import FactoryKit
 import Foundation
 
@@ -14,7 +15,17 @@ extension Container {
     // MARK: - Infrastructure
 
     var apiClient: Factory<APIClientProtocol> {
-        self { APIClient() }
+        self {
+            APIClient(
+                configuration: APIConfiguration(
+                    baseURL: APIConstants.baseURL,
+                    defaultHeaders: [
+                        "Accept": APIConstants.acceptHeader,
+                        "User-Agent": APIConstants.userAgent
+                    ]
+                )
+            )
+        }
     }
 
     var userDefaultsStore: Factory<UserDefaultsStoreProtocol> {

@@ -5,11 +5,13 @@
 //  Created by Muhammad Haroon on 17/06/2026.
 //
 
+import CleanArchCore
+import CleanArchUI
 import Combine
 import SwiftUI
 
 @MainActor
-final class AppState: ObservableObject {
+final class AppState: ObservableObject, AppStateManaging {
 
     // MARK: - Properties
 
